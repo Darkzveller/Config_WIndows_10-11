@@ -1,0 +1,62 @@
+PS C:\Users\elkat> gwmi -Class batterystatus -Namespace root\\wmi
+gwmi : Paramètre non valide
+Au caractère Ligne:1 : 1
++ gwmi -Class batterystatus -Namespace root\\wmi
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation : (:) [Get-WmiObject], ManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -Class BatteryStatusInformation |
+>> Select Voltage, Current
+Get-WmiObject : Classe non valide « BatteryStatusInformation »
+Au caractère Ligne:1 : 1
++ Get-WmiObject -Namespace root\wmi -Class BatteryStatusInformation |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidType: (:) [Get-WmiObject], ManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -List |
+>> Where-Object { $_.Name -match "Battery|BATT|Power" } | Select Name
+
+Name
+----
+MSBatteryClassEvent
+BatteryStatusChange
+BatteryTagChange
+MSNdis_StatusDevicePowerOn
+NetCx_DevicePowerStateChange
+MSNdis_StatusDevicePowerOff
+MSNdis_StatusDevicePowerOnEx
+PortCls_PowerState
+PortCls_PowerPolicy
+MSNdis_StatusDevicePowerOffEx
+MSPower
+MSPower_DeviceWakeEnable
+MSPower_DeviceEnable
+MSNdis_80211_TransmitPower...
+MSNdis_80211_PowerMode
+SystemConfig_V1_Power
+SystemConfig_V0_Power
+SystemConfig_V2_Power
+PowerEvents
+MSBatteryClass
+BatteryStaticData
+BatteryRuntime
+BatteryCycleCount
+BatteryTemperature
+BatteryStatus
+BatteryFullChargedCapacity
+
+
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -Class BatteryStatus |
+>> Select Voltage, Current
+
+Voltage Current
+------- -------
+  12453
+
+
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -Class BatteryRuntime | Select *
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -Class BatteryRuntime
+PS C:\Users\elkat> Get-WmiObject -Namespace root\wmi -Class BatteryRuntime |
+>>
